@@ -788,8 +788,10 @@ const pen=surface.getContext('2d'),pixels=pen.createImageData(W,H);
 const words=new Uint32Array(pixels.data.buffer),colors32=Object.create(null);
 let backdrop,viewKey;
 function slab(o,raise=0,shine=false){
- const m=raise>0,id=m?0:o.color;
- const x=Math.round(60+(o.x-o.z)*34), y=Math.round(118+camera*34+(baseCount-o.level-1)*12+(o.x+o.z)*34/3+(o.fall||0)*34-raise);
+ const m=o===moving||raise>0,id=m?0:o.color;
+ const x=Math.round(60+(o.x-o.z)*34);
+ // The active gift travels in screen space, independent of camera and depth.
+ const y=o===moving?78:Math.round(118+camera*34+(baseCount-o.level-1)*12+(o.x+o.z)*34/3+(o.fall||0)*34-raise);
  if(y>255||y<20)return;
  const a=Math.max(1,Math.round(o.dx*34)),b=Math.max(1,Math.round(o.dz*34));
  const fx=x+Math.round((a-b)/2),fy=y+Math.round((a+b)/6);
@@ -846,8 +848,7 @@ function draw(t=0){
   for(const item of stack)slab(item,0,item===stack.at(-1)&&glint>.1);
   for(const item of fragments)slab(item);
   if(moving&&t>=moving.appear){
-   const distance=Math.abs(moving[moving.axis]-moving.origin);
-   slab(moving,Math.min(27,Math.round(48*distance)));
+   slab(moving);
   }
  }
  let ptr=0;
