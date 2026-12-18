@@ -3,87 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#062d3a">
+<meta name="theme-color" content="#0b251f">
 <title>叠音 · 圣诞节奏塔 | Merry Stack</title>
-<style>
-:root{--milk:#ffe8bd;--gold:#ffd589;--ink:#152f22;--red:#ad291c;--display:Georgia,"Times New Roman",serif;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#252b21}
-*{box-sizing:border-box}
-body{margin:0;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#55604b,#283d33 62%,#15251d)}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer;touch-action:manipulation;padding:0;border:0;background:none}
-button:disabled{cursor:wait}
-button:focus-visible,select:focus-visible,.upload:focus-within{outline:3px solid #e6ac43;outline-offset:2px}
-[hidden]{display:none!important}
-.ic{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
-@keyframes pop{0%{scale:.7}70%{scale:1.13}}
-.result{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#17291c81;backdrop-filter:blur(3px)}
-.settings,.result-box{color:#20392a;width:min(88%,390px);border-radius:9px;padding:24px 20px;border:4px double #a93624;background:#ffe3b6;box-shadow:0 8px 24px #32180355,inset 0 0 40px #b45e2029;text-align:center;max-height:90dvh;overflow:auto}
-.result-box{max-height:94%}
-.result-box h2,.settings h2{margin:0;font-size:21px}
-#rating{display:flex;justify-content:center;gap:10px;margin:20px 0 6px}
-#rating .ic{width:38px;height:38px;color:#ab8256;stroke-width:1.1}
-#rating .earned{fill:#cb3921;color:#8c2516}
-#rating .ic:nth-child(2){transform:translateY(-7px) scale(1.18)}
-#total{font:900 italic 60px/1 var(--display)}
-#total:after{content:' 层';font-size:18px}
-.result-box p{margin:8px 0;font-size:14px}#star-note{color:#933021}
-.play{display:flex;align-items:center;justify-content:center;margin:18px auto 8px;gap:9px;background:#ae2c1b;color:#fff0cf;box-shadow:0 3px #6f2013;padding:11px 24px;font-size:17px;border-radius:7px;font-weight:850}
-.play .ic{width:16px;fill:currentColor}
-.minor{padding:8px;font-weight:700}
-#resume-music{position:absolute;top:44%;left:50%;transform:translateX(-50%);white-space:nowrap}
-.settings::backdrop{background:#15261ca8}
-.settings header,.settings .row{display:flex;justify-content:space-between;align-items:center}
-.settings .row{padding:15px 0;border-bottom:1px solid #a3633944}
-.settings input{width:21px;height:21px;accent-color:#a92b1a}
-.settings select{padding:6px;background:#fff1c9;border:1px solid #855b38}
-.song-list{display:grid;gap:7px;margin-top:10px}
-.song-list button{display:grid;gap:4px;text-align:left;padding:12px;border:1px solid #a8724c77;overflow-wrap:anywhere}
-.song-list button[aria-pressed=true]{color:#fff0ca;background:#214534}
-.upload{display:inline-block;position:relative;color:#9a2112;cursor:pointer;font-weight:700;margin-top:15px}
-.upload input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
-.sub,.import-note{font-size:13px;margin:6px auto}
-body{background:#111a36;color:#fff8de;font:700 16px "Courier New",monospace}
-.game{width:min(100vw,56dvh);height:100dvh;position:relative;isolation:isolate;user-select:none;box-shadow:0 0 80px #05081d}
-.cover,.stage{position:absolute;inset:0;container-type:size;overflow:hidden}
-.stage{touch-action:none}
-canvas{width:100%;height:100%;outline:0;image-rendering:pixelated}
-.cover{z-index:2}
-.game:is([data-state=playing],[data-state=over]) .cover,.game:is([data-state=intro],[data-state=loading]) :is(.pause,#round-info){display:none}
-.mast,.tools,.icon-btn,.library-entry,#levels button,#goals,.score-meta{display:flex;align-items:center;justify-content:space-between}
-.mast{position:absolute;top:5%;left:6%;right:6%}
-.icon-btn,.library-entry{height:11cqw;min-width:11cqw;gap:5px;justify-content:center;font-size:3.7cqw}
-.chooser{position:absolute;inset:59% 6% 15%;background:#152546fa;border:3px solid #ffe09a;box-shadow:0 5px #132039;padding:2% 4%}
-#levels{display:grid;height:83%;grid-template-rows:repeat(3,1fr)}
-#levels button{font-size:4.25cqw;padding:0 3%;white-space:nowrap}
-#levels button b{font-size:3.45cqw}
-#levels button:last-child span{font-size:3.45cqw}
-#levels button[aria-pressed=true]{background:#a92d3b;color:#fff4ba}
-#goals{height:17%;font-size:3.35cqw;color:#ffde86}
-#start{position:absolute;inset:87% 12% 5%;background:#da3239;border:3px solid #fff1ba;box-shadow:0 5px #892235;font-size:5cqw;font-weight:bold}
-#start:before{content:"▶ ";color:#ffdc6c}
-#pick,.hint{position:absolute;top:53%;margin:0;left:5%;width:90%;background:#152546;padding:1%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:3.4cqw;text-align:center}
-.hint:empty,#pick:not([hidden])+.hint{display:none}
-#round-info{pointer-events:none}
-.score-meta{position:absolute;right:7%;top:12%;font-size:2.75cqw}
-.score-meta span:first-child,#score,#live-stars,.now-foot span{display:none}
-.star-line{position:absolute;top:10.6%;width:100%;text-align:center;font-size:3.5cqw;text-transform:uppercase}
-.pause{position:absolute;right:4%;top:5%;width:13%;height:8%;display:flex;align-items:center;justify-content:center;gap:10%}
-.pause:before,.pause:after{content:'';width:19%;height:48%;background:#fff6db}
-.now-playing{position:absolute;inset:14.4% 7.5% auto;height:5%}
-.now-head{font-size:4.3cqw;max-width:70%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.now-head:before{content:'♫ ';color:#ffdb62}
-#mode-name.long{font-size:3.2cqw}
-.now-foot{position:absolute;right:0;top:5%;font-size:3.25cqw}
-.progress-track{position:absolute;bottom:0;width:100%;height:14%;background:#8996bb}
-.progress-track i{display:block;height:100%;background:#ff5156;position:relative}
-.progress-track i:after{content:'★';position:absolute;right:0;top:50%;transform:translate(50%,-50%);font:6cqw sans-serif;color:#ffda65}
-#flash{position:absolute;top:21%;width:100%;text-align:center;color:#fffbd2;text-shadow:2px 2px #152546;font:bold 5cqw monospace;pointer-events:none}
-#flash.pop{animation:pop .24s ease-out}
-@keyframes pop{0%{scale:.7}70%{scale:1.13}}
-.settings .icon-btn{width:36px;min-width:36px;height:36px}
-.settings,.result-box{font-family:monospace;border-radius:0;border:4px solid #fdd47a;background:#fff5d7;box-shadow:0 6px #152546}
-.play{border-radius:0;background:#dc313b}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -101,9 +23,9 @@ canvas{width:100%;height:100%;outline:0;image-rendering:pixelated}
 <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.3 7 1-5 5 1.2 7L12 18l-6.2 3.3 1.2-7-5-5 7-1z"/></symbol>
 <symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-.7 2.6-2.2 1.3-2.6-.6-2 3.4 1.9 1.9v2.8l-1.9 1.9 2 3.4 2.6-.6 2.2 1.3L10 22h4l.7-2.6 2.2-1.3 2.6.6 2-3.4-1.9-1.9v-2.8l1.9-1.9-2-3.4-2.6.6-2.2-1.3L14 2Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
 </svg>
-<audio id="music-player" preload="auto" playsinline webkit-playsinline hidden></audio>
+
 <main class="game" id="game" data-state="intro">
- <section class="cover" aria-label="Merry Stack 圣诞积木"><header class="mast">
+ <section class="cover" aria-label="Merry Stack 圣诞积木"><div class="print"><div class="bow"></div><header class="mast">
   <button class="library-entry" id="library-button"><svg class="ic"><use href="#music"/></svg>曲库</button>
   <div class="tools">
    <button id="sound" class="icon-btn" aria-label="关闭声音"><svg class="ic"><use id="sound-icon" href="#speaker"/></svg></button>
@@ -111,37 +33,56 @@ canvas{width:100%;height:100%;outline:0;image-rendering:pixelated}
   </div>
  </header>
  <section id="intro">
-<button id="start"><span id="start-label">开始游戏</span></button>
-  <div class="chooser">
+  <button id="start" aria-label="拉开丝带开始游戏"><span><svg class="ic"><use href="#play"/></svg><strong id="start-label">拉开丝带开始游戏</strong></span></button>
+  <div class="chooser"><h1 class="song-title">选择曲目</h1>
    <div id="levels" role="group" aria-label="选择曲目与难度">
     <button data-level="0"><span>Jingle Bells</span><b>简单</b></button>
     <button data-level="1"><span>Last Christmas</span><b>中等</b></button>
-    <button data-level="2"><span>All I Want for Christmas Is You</span><b>困难</b></button>
+    <button data-level="2"><span>All I Want for<br>Christmas Is You</span><b>困难</b></button>
    </div>
    <div id="goals" aria-label="Perfect 星级目标"><span>Perfect</span><span id="goal1"></span><span id="goal2"></span><span id="goal3"></span></div>
   </div>
   <button id="pick" hidden><span id="selected-song"></span></button><p class="hint" id="hint"></p>
  </section>
  </section>
+ </div>
  <section id="stage" class="stage" aria-label="圣诞积木塔">
+  <canvas id="scenery" aria-hidden="true"></canvas>
   <canvas id="canvas" tabindex="0" aria-label="跟着鼓点，轻点游戏区或按空格键放下积木。"></canvas>
   <button class="pause" id="pause" aria-label="暂停与设置"></button>
   <section id="round-info">
    <div class="scoreboard">
     <div id="score">00</div>
-    <div class="score-meta"><span><svg class="ic"><use href="#cup"/></svg>最佳 <b id="best">0</b></span><span>连击 <b id="combo">0</b></span></div>
-    <div class="star-line"><span id="live-stars"></span>　Perfect <b id="live-perfect">0</b></div>
+    <div id="live-stars"></div><div class="score-meta"><span><svg class="ic"><use href="#cup"/></svg>最佳 <b id="best">0</b></span><span>连击 <b id="combo">0</b></span></div>
+    <div class="star-line">　Perfect <b id="live-perfect">0</b></div>
    </div>
    <div class="now-playing">
     <div class="now-head"><span id="mode-name"></span></div>
     <div id="progress-track" class="progress-track"><i id="song-progress"></i></div>
-    <div class="now-foot"><time id="time-label"></time><span id="section-label" hidden></span><span>三连补宽</span><span class="key">✦</span><span class="key">✦</span><span class="key">✦</span></div>
+    <div class="now-foot"><time id="time-label"></time><span id="section-label" hidden></span><span>三连补宽</span><span class="key">●</span><span class="key">●</span><span class="key">●</span></div>
    </div>
   </section>
-  <div class="flash" id="flash" role="status"></div>
+  <div id="coach">礼盒对齐时，轻点画面或按空格</div><div class="flash" id="flash" role="status"></div>
   <button class="play" id="resume-music" hidden>点此继续播放</button>
   <div class="result" id="result" hidden><div class="result-box">
-   <h2 id="outcome"></h2>
+   <div class="engraving" aria-hidden="true">
+ <svg viewBox="0 0 320 48" width="320" height="48">
+  <g fill="none" stroke="#d7ac69" stroke-width="1.2">
+   <path d="M12 20Q68 4 121 22M14 25Q68 9 115 24M308 20Q252 4 199 22M306 25Q252 9 205 24"/>
+  </g>
+  <g stroke="#ffe6b5" stroke-linecap="round" stroke-width="1.9">
+   <path d="M36 19v19m-9.5-9.5h19M29 22l14 13m0-13L29 35M284 19v19m-9.5-9.5h19M277 22l14 13m0-13-14 13"/>
+  </g>
+  <g fill="#a5b580" stroke="#d7cf91" stroke-width=".7">
+   <path d="M157 29Q149 35 141 31L140 25Q135 27 128 19Q136 21 136 11Q145 20 152 16Q150 22 157 29Z"/>
+   <path d="M163 29Q171 35 179 31L180 25Q185 27 192 19Q184 21 184 11Q175 20 168 16Q170 22 163 29Z"/>
+  </g>
+  <path d="M134 20L157 29M185 20L163 29" stroke="#244932" stroke-width="1.3"/>
+  <g fill="#bd3721" stroke="#e68e59" stroke-width=".8"><circle cx="154" cy="27" r="5.7"/><circle cx="166" cy="27" r="5.7"/><circle cx="160" cy="35" r="5.7"/></g>
+  <g fill="#ffe1a7"><circle cx="152" cy="25" r="1.3"/><circle cx="164" cy="25" r="1.3"/><circle cx="158" cy="33" r="1.3"/></g>
+ </svg>
+</div>
+<h2 id="outcome" tabindex="-1"></h2>
    <div id="rating" role="img"><svg class="ic" id="star1"><use href="#star"/></svg><svg class="ic" id="star2"><use href="#star"/></svg><svg class="ic" id="star3"><use href="#star"/></svg></div>
    <strong id="total">0</strong><p id="report"></p><p id="star-note"></p>
    <button class="play" id="again"><svg class="ic"><use href="#play"/></svg>重玩这首</button>
@@ -149,752 +90,43 @@ canvas{width:100%;height:100%;outline:0;image-rendering:pixelated}
   </div></div>
  </section>
 </main>
-<dialog class="settings" id="options"><header><h2 id="menu-title">游戏设置</h2><button class="icon-btn close" id="close" aria-label="关闭设置"><svg class="ic"><use href="#cross"/></svg></button></header><p class="sub">听鼓点，积木对齐时轻点或按空格。<br>漏接或落空即结束，连续三次 Perfect 可补宽。</p><label class="row">游戏声音<input id="audio-opt" type="checkbox"></label><label class="row">完美时轻震<input id="vibe-opt" type="checkbox"></label><label class="row">减少动态效果<select id="motion-opt"><option value="system">跟随系统</option><option value="on">开启</option><option value="off">关闭</option></select></label><button class="play" id="continue">继续游戏</button><button class="minor" id="home">返回封面</button></dialog>
-<dialog class="settings library" id="library"><header><h2>选一首歌</h2><button id="library-close" class="icon-btn close" aria-label="关闭曲库"><svg class="ic"><use href="#cross"/></svg></button></header><div id="song-list" class="song-list"></div><label class="upload">导入本机歌曲<input id="song-file" type="file" accept="audio/*,.m4a,.wav,.mp3,.ogg"></label><p class="sub">按音频里的重音生成落点，文件只在本机处理。</p><p class="import-note" id="import-note" role="status"></p></dialog>
+<dialog class="settings" id="options"><header><div class="engraving" aria-hidden="true">
+ <svg viewBox="0 0 320 48" width="320" height="48">
+  <g fill="none" stroke="#d7ac69" stroke-width="1.2">
+   <path d="M12 20Q68 4 121 22M14 25Q68 9 115 24M308 20Q252 4 199 22M306 25Q252 9 205 24"/>
+  </g>
+  <g stroke="#ffe6b5" stroke-linecap="round" stroke-width="1.9">
+   <path d="M36 19v19m-9.5-9.5h19M29 22l14 13m0-13L29 35M284 19v19m-9.5-9.5h19M277 22l14 13m0-13-14 13"/>
+  </g>
+  <g fill="#a5b580" stroke="#d7cf91" stroke-width=".7">
+   <path d="M157 29Q149 35 141 31L140 25Q135 27 128 19Q136 21 136 11Q145 20 152 16Q150 22 157 29Z"/>
+   <path d="M163 29Q171 35 179 31L180 25Q185 27 192 19Q184 21 184 11Q175 20 168 16Q170 22 163 29Z"/>
+  </g>
+  <path d="M134 20L157 29M185 20L163 29" stroke="#244932" stroke-width="1.3"/>
+  <g fill="#bd3721" stroke="#e68e59" stroke-width=".8"><circle cx="154" cy="27" r="5.7"/><circle cx="166" cy="27" r="5.7"/><circle cx="160" cy="35" r="5.7"/></g>
+  <g fill="#ffe1a7"><circle cx="152" cy="25" r="1.3"/><circle cx="164" cy="25" r="1.3"/><circle cx="158" cy="33" r="1.3"/></g>
+ </svg>
+</div>
+<h2 id="menu-title">游戏设置</h2><button class="icon-btn close" id="close" aria-label="关闭设置"><svg class="ic"><use href="#cross"/></svg></button></header><p class="sub">跟随鼓点，礼盒对齐时轻点或按空格。<br>漏接即结束，连续三次 Perfect 可补宽。<br>Perfect 达 30%、60%、90% 各得一星。</p><label class="row">游戏声音<input id="audio-opt" type="checkbox"></label><label class="row">完美时轻震<input id="vibe-opt" type="checkbox"></label><label class="row">减少动态效果<select id="motion-opt"><option value="system">跟随系统</option><option value="on">开启</option><option value="off">关闭</option></select></label><button class="play" id="continue">继续游戏</button><button class="minor" id="home">返回封面</button></dialog>
+<dialog class="settings library" id="library"><header><div class="engraving" aria-hidden="true">
+ <svg viewBox="0 0 320 48" width="320" height="48">
+  <g fill="none" stroke="#d7ac69" stroke-width="1.2">
+   <path d="M12 20Q68 4 121 22M14 25Q68 9 115 24M308 20Q252 4 199 22M306 25Q252 9 205 24"/>
+  </g>
+  <g stroke="#ffe6b5" stroke-linecap="round" stroke-width="1.9">
+   <path d="M36 19v19m-9.5-9.5h19M29 22l14 13m0-13L29 35M284 19v19m-9.5-9.5h19M277 22l14 13m0-13-14 13"/>
+  </g>
+  <g fill="#a5b580" stroke="#d7cf91" stroke-width=".7">
+   <path d="M157 29Q149 35 141 31L140 25Q135 27 128 19Q136 21 136 11Q145 20 152 16Q150 22 157 29Z"/>
+   <path d="M163 29Q171 35 179 31L180 25Q185 27 192 19Q184 21 184 11Q175 20 168 16Q170 22 163 29Z"/>
+  </g>
+  <path d="M134 20L157 29M185 20L163 29" stroke="#244932" stroke-width="1.3"/>
+  <g fill="#bd3721" stroke="#e68e59" stroke-width=".8"><circle cx="154" cy="27" r="5.7"/><circle cx="166" cy="27" r="5.7"/><circle cx="160" cy="35" r="5.7"/></g>
+  <g fill="#ffe1a7"><circle cx="152" cy="25" r="1.3"/><circle cx="164" cy="25" r="1.3"/><circle cx="158" cy="33" r="1.3"/></g>
+ </svg>
+</div>
+<h2>选一首歌</h2><button id="library-close" class="icon-btn close" aria-label="关闭曲库"><svg class="ic"><use href="#cross"/></svg></button></header><div id="song-list" class="song-list"></div><label class="upload">导入本机歌曲<input id="song-file" type="file" accept="audio/*,.m4a,.wav,.mp3,.ogg"></label><p class="sub">按音频里的重音生成落点，文件只在本机处理。</p><p class="import-note" id="import-note" role="status"></p></dialog>
 
-<script>
-'use strict';
-const el=id=>document.getElementById(id);
-const stage=el('stage'), canvas=el('canvas'), ctx=canvas.getContext('2d');
-const keys=[...document.querySelectorAll('.key')], dialog=el('options');
-function read(key,fallback){try{return JSON.parse(localStorage.getItem('tone-stack.'+key))??fallback}catch{return fallback}}
-function save(key,value){try{localStorage.setItem('tone-stack.'+key,JSON.stringify(value))}catch{}}
-const prefs=Object.assign({sound:true,vibe:false,motion:'system'},read('prefs',{}));
-let best=0;
-const sysMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const reduced=()=>prefs.motion==='on'||(prefs.motion==='system'&&sysMotion.matches);
-let audio;
-const player=el('music-player'),resumeMusic=el('resume-music');
-let usingPlayer=false,renderOnRetry=false;
-function showHint(){
- el('hint').textContent=prefs.sound?'':'游戏已静音，点右上角喇叭开启音乐';
-}
-function syncPrefs(){el('sound-icon').setAttribute('href',prefs.sound?'#speaker':'#mute');el('sound').ariaLabel=el('sound').title=prefs.sound?'关闭声音':'开启声音';el('audio-opt').checked=prefs.sound;el('vibe-opt').checked=prefs.vibe;el('motion-opt').value=prefs.motion;save('prefs',prefs)}
-el('sound').onclick=()=>{prefs.sound=!prefs.sound;syncPrefs();refreshVolume()};
-el('audio-opt').onchange=e=>{prefs.sound=e.target.checked;syncPrefs();refreshVolume()};
-el('vibe-opt').onchange=e=>{prefs.vibe=e.target.checked;syncPrefs()};
-el('motion-opt').onchange=e=>{prefs.motion=e.target.value;syncPrefs()};
-el('close').onclick=()=>dialog.close();
-document.addEventListener('visibilitychange',()=>{lastTime=performance.now()});
-syncPrefs();el('best').textContent=best;
-
-const thick=12/34, baseCount=3, pad=n=>String(n).padStart(2,'0');
-let mode='intro',score=0,combo=0,longest=0,stack=[],moving,fragments=[],flashTime=0,glint=0,camera=0,age=0,lastTime=performance.now();
-let w=1,h=1,dpr=1;
-function block(level,color,x=0,z=0,dx=1,dz=1){return {level,color,x,z,dx,dz}}
-function hud(){
- const stars=starsFor(selected,perfectCount);
- el('live-stars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
- el('live-perfect').textContent=perfectCount;
- el('score').textContent=pad(score);el('best').textContent=best;el('combo').textContent=combo;
- keys.forEach((k,i)=>k.classList.toggle('on',combo>0 && i<((combo-1)%3+1)));
-}
-function transcribe(buffer){
- const rate=buffer.sampleRate,hop=Math.max(1,Math.round(rate*.01)),count=Math.ceil(buffer.length/hop);
- const novelty=new Float32Array(count),channels=Array.from({length:Math.min(2,buffer.numberOfChannels)},(_,i)=>buffer.getChannelData(i));
- const lowCut=1-Math.exp(-2*Math.PI*180/rate),midCut=1-Math.exp(-2*Math.PI*1800/rate);
- const previous=[0,0,0];let low=0,mid=0;
- for(let f=0;f<count;f++){
-  const bands=[0,0,0],end=Math.min(buffer.length,(f+1)*hop);
-  for(let i=f*hop;i<end;i+=1){
-   const x=channels.length===2?(channels[0][i]+channels[1][i])*.5:channels[0][i];
-   low+=lowCut*(x-low);mid+=midCut*(x-mid);
-   bands[0]+=low*low;bands[1]+=(mid-low)**2;bands[2]+=(x-mid)**2;
-  }
-  for(let k=0;k<3;k++){
-   const v=Math.log1p(60*Math.sqrt(bands[k]/hop));
-   novelty[f]+=Math.max(0,v-previous[k])*[1.3,1,.8][k];previous[k]=v;
-  }
- }
- const attacks=[];
- for(let i=0;i<count-2;i++){
-  const v=novelty[i];
-  if(v<.032||v<(novelty[i-1]||0)||v<novelty[i+1])continue;
-  let sum=0,n=0;for(let j=Math.max(0,i-22);j<=Math.min(count-1,i+22);j++){sum+=novelty[j];n++}
-  if(v<sum/n*1.65+.014)continue;
-  const at=i*hop/rate, weight=v/(.17+sum/n),prev=attacks.at(-1);
-  if(prev&&at-prev.at<.43){if(weight>prev.weight*1.16)attacks[attacks.length-1]={at,weight}}
-  else attacks.push({at,weight});
- }
- return attacks.map(({at})=>({at,section:'本机曲目'}));
-}
-function poly(points,color,line,pen=1){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill();if(line){ctx.strokeStyle=line;ctx.lineWidth=pen;ctx.stroke()}}
-
-// Each bar describes chord, melody (beat offset, MIDI pitch, duration)
-// and the strong drum accents. Offsets are measured from zero.
-const chords = {
- C:[48,52,55,60], F:[41,48,53,57], G7:[43,50,53,59], G:[43,50,55,59],
- D:[50,54,57,62], Bm:[47,54,59,62], Em:[40,47,55,59], A:[45,52,57,61],
- Cm:[48,51,55,60], B7:[47,51,57,63], E7:[40,50,56,59],
- Am:[45,52,57,60], D7:[50,54,57,60], Bdim:[47,50,53,56]
-};
-function carol(id,name,level,bpm,windowMs,arrangement,patterns,sectionNames) {
- const beat=60/bpm, intro=4*beat;
- const notes=[],bars=[];
- arrangement.forEach(([harmony,line],bar)=>{
-  const at=intro+bar*4*beat;
-  const offsets=patterns[bar%patterns.length];
-  const section=sectionNames[Math.floor(bar/8)];
-  const melody=line.map(([offset,pitch,span])=>({at:at+offset*beat,pitch,span:span*beat}));
-  bars.push({at,melody,chord:chords[harmony]});
-  for(const hit of offsets) notes.push({at:at+hit*beat,section});
- });
- const duration=intro+bars.length*4*beat+.55;
- return {id,name,level,bpm,beat,intro,bars,notes,duration,windowMs,detail:level+' · '+bpm+' BPM'};
-}
-const jingle=[
- ['C',[[0,76,.82],[1,76,.82],[2,76,1.7]]],
- ['C',[[0,76,.82],[1,76,.82],[2,76,1.7]]],
- ['C',[[0,76,.94],[1,79,.92],[2,72,1.48],[3.5,74,.45]]],
- ['C',[[0,76,3.5]]],
- ['F',[[0,77,.9],[1,77,.9],[2,77,.9],[3,77,.9]]],
- ['C',[[0,77,.9],[1,76,.9],[2,76,.9],[3,76,.42],[3.5,76,.42]]],
- ['G7',[[0,76,1],[1,74,.9],[2,74,.9],[3,76,.9]]],
- ['G7',[[0,74,1.8],[2,79,1.65]]]
-];
-const last=[
- ['D',[[0,76,1.36],[1.5,76,.46],[2,74,1.48],[3.5,69,.44]]],
- ['D',[[0,76,.79],[1,76,.48],[1.5,78,.46],[2,74,1.36],[3.5,71,.45]]],
- ['Bm',[[0,71,.95],[1,76,.45],[1.5,76,.45],[2,78,.93],[3,74,.85]]],
- ['Bm',[[0,71,.9],[1,73,.46],[1.5,74,.47],[2,73,.92],[3,71,.9]]],
- ['Em',[[0,78,1.84],[2,76,1.43],[3.5,71,.4]]],
- ['Em',[[0,78,.89],[1,79,.47],[1.5,78,.5],[2,76,1.33],[3.5,71,.41]]],
- ['A',[[0,73,.75],[1,74,.45],[1.5,73,.43],[2.5,73,.44],[3,74,.93]]],
- ['A',[[0,73,1.18],[1.5,69,1.78]]]
-];
-const mariah=[
- ['G',[[0,67,.62],[.67,71,.3],[1,74,.59],[1.67,78,.31],[2,79,.56],[2.67,78,.31],[3,76,.47],[3.66,74,1]]],
- ['G',[[2.66,74,.28],[3,76,.65],[3.67,78,.28]]],
- ['G',[[0,81,.61],[.67,79,.29],[1,79,.59],[1.67,78,.3],[2,79,.59],[2.67,78,.32],[3,76,.55],[3.67,74,1.6]]],
- ['G7',[[3,71,.53],[3.67,70,.28]]],
- ['C',[[0,72,.58],[.67,76,.31],[1,79,.57],[1.67,81,.31],[2,82,.63],[2.67,81,.31],[3,79,.64],[3.67,76,1.43]]],
- ['C',[[3.67,72,.31]]],
- ['Cm',[[0,75,.69],[.67,79,.48],[1.67,81,.32],[2,82,.56],[2.67,81,.31],[3,77,.62],[3.67,75,1.42]]],
- ['Cm',[[2,72,.53],[2.67,75,.25],[3,79,.66],[3.67,81,.26]]]
-];
-const finale=[
- ['G',[[0,79,.68],[.67,81,.28],[1,78,.61],[1.67,79,.3],[2,76,.72],[3,78,.61],[3.67,75,1.55]]],
- ['B7',[[2.67,75,.3],[3,78,.64],[3.67,79,.3]]],
- ['Em',[[0,83,.8],[1,81,.59],[1.67,79,.33],[2,78,.67],[2.67,79,.29],[3,76,.6],[3.67,75,1.31]]],
- ['B7',[[2,75,.6],[2.67,76,.34],[3,78,.92]]],
- ['C',[[0,84,.82],[1,83,.61],[1.67,81,.32],[2,79,1.76]]],
- ['Cm',[[0,83,.63],[.67,81,.32],[1,79,.69],[2,76,.86],[3,75,.92]]],
- ['D7',[[0,81,1.2],[1.67,83,.32],[2,81,1.22],[3.67,78,.3]]],
- ['G',[[0,79,3.75]]]
-];
-const catalog=[
- carol('snow-bells','Jingle Bells','简单',104,95,
-  [...jingle,...jingle.slice(0,6),['G7',[[0,79,.87],[1,79,.9],[2,77,.9],[3,74,.87]]],['C',[[0,72,3.7]]]],
-  [[0,2],[0,2],[0,2],[0,2],[0,2],[0,2],[0,1,2],[0,2],
-   [0,2],[0,2],[0,1,2],[0,2],[0,2],[0,2],[0,1,2,3],[0]],['铃声','合奏']),
- carol('holly-heart','Last Christmas','中等',108,73,
-  [...last,...last.slice(0,7),['D',[[0,73,.63],[.75,74,2.85]]]],
-  [[0,2],[0,1.5,3],[0,1,2.5],[0,2],[0,2],[0,1.5,3],[0,1.5,3],[0,2],
-   [0,1.5,3],[0,1,2.5],[0,1,2,3],[0,1.5,3],[0,2],[0,1.5,3],[0,1,2,3],[0,2]],['主旋律','变奏']),
- carol('wish-star','All I Want for Christmas Is You','困难',144,55,
-  [...mariah,...mariah,...finale],
-  [[0,2,3],[0,1,2,3],[0,1.5,3],[0,1,2,3],[0,1,2,3],[0,2,3],[0,1,2,3],[0,1.5,3],
-   [0,1,2,3],[0,1.5,3],[0,1,2,3],[0,1,2,3],[0,1.5,3],[0,1,2,3],[0,1,2,3],[0,2,3],
-   [0,1,2,3],[0,1.5,3],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0,1,2,3],[0]],['主歌','展开','高潮'])
-];
-const hz=midi=>440*Math.pow(2,(midi-69)/12);
-async function renderSong(song){
- const rate=32000, context=new OfflineAudioContext(2,Math.ceil(song.duration*rate),rate);
- const master=context.createGain();
- master.gain.value=.72;
- master.connect(context.destination);
- const delay=context.createDelay(), echo=context.createGain();
- delay.delayTime.value=song.beat*.75;echo.gain.value=.105;
- delay.connect(echo).connect(master);
- const buses={};
- for(const [name,pan] of Object.entries({left:-.34,right:.34,center:0,lead:0})){
-  const bus=context.createStereoPanner();bus.pan.value=pan;bus.connect(master);buses[name]=bus;
- }
- buses.lead.connect(delay);
- function voice(t,freq,length,volume,type='sine',bus='center',attack=.006,glide=0){
-  const osc=context.createOscillator(),gain=context.createGain(),end=t+length;
-  osc.type=type;osc.frequency.setValueAtTime(freq,t);
-  if(glide)osc.frequency.exponentialRampToValueAtTime(glide,t+.088);
-  gain.gain.setValueAtTime(.0001,t);
-  gain.gain.linearRampToValueAtTime(volume,t+attack);
-  gain.gain.exponentialRampToValueAtTime(volume*.34,t+length*.52);
-  gain.gain.exponentialRampToValueAtTime(.0001,end);
-  osc.connect(gain).connect(buses[bus]);osc.start(t);osc.stop(end+.01);
- }
- const noise=context.createBuffer(1,rate/3,rate),samples=noise.getChannelData(0);
- let seed=471;
- for(let i=0;i<samples.length;i++){
-  seed=(Math.imul(seed,1664525)+1013904223)>>>0;samples[i]=seed/2147483648-1;
- }
- function hiss(t,gain,cut,length,pan='center'){
-  const src=context.createBufferSource(),hp=context.createBiquadFilter(),amp=context.createGain();
-  src.buffer=noise;hp.type='highpass';hp.frequency.value=cut;
-  amp.gain.setValueAtTime(gain,t);amp.gain.exponentialRampToValueAtTime(.0001,t+length);
-  src.connect(hp).connect(amp).connect(buses[pan]);src.start(t);src.stop(t+length+.005);
- }
- function sleigh(t,volume){
-  hiss(t,volume*.9,6700,.115,'right');
-  for(const freq of [3720,5228,6985])voice(t,freq,.094,volume*.17,'sine','right',.002);
- }
- function bell(t,pitch,len,vol){
-  const f=hz(pitch);
-  voice(t,f,len,vol,'sine','lead');
-  voice(t,f*2.003,len*.59,vol*.31,'sine','lead',.004);
-  voice(t,f*3.98,len*.35,vol*.112,'sine','lead',.003);
-  voice(t,f*5.38,.104,vol*.075,'sine','lead',.003);
- }
- const beat=song.beat;
- for(let i=0;i<4;i++){
-  voice(i*beat,1260,.076,i===0?.11:.072,'sine','center',.002,640);
-  sleigh(i*beat,.09);
- }
- song.bars.forEach(({at,chord,melody},b)=>{
-  const [root,...triad]=chord;
-  for(const n of triad){
-   voice(at,hz(n),beat*4.6,.061,'triangle','left',.085);
-   voice(at,hz(n)*1.004,beat*4.6,.037,'sine','right',.11);
-  }
-  for(let i=0;i<4;i++){
-   const t=at+i*beat;
-   const bass=root-12+(i===2?7:0);
-   if(i%2===0||song.level!=='简单')voice(t,hz(bass+(i%2?12:0)),beat*1.08,i%2?.084:.176,'triangle');
-   if(i%2===1)hiss(t,.072,1450,.152);
-   const offbeat=t+beat*(song.level==='困难'?2/3:.5);
-   sleigh(offbeat,.052);
-   if(i%2||b>=8)for(const n of triad)voice(offbeat,hz(n+12),beat*.47,.031,'sine','left');
-  }
-  for(const {at:t,pitch,span} of melody){
-   const len=Math.max(.32,span*1.32);
-   bell(t,pitch,len+.12,song.level==='中等'?.178:.237);
-   if(song.level==='中等')voice(t,hz(pitch)*.999,len,.088,'triangle','lead',.021);
-   if(b>=8)voice(t,hz(pitch-12),len*.9,.078,'sine','right',.014);
-  }
- });
- // Every target uses this exact time for the kick, its stick attack, and the game.
- for(const {at} of song.notes){
-  voice(at,165,.223,.37,'sine','center',.002,54);
-  voice(at,710,.068,.11,'triangle','center',.001,260);
-  hiss(at,.168,1550,.103);
- }
- master.gain.setValueAtTime(.72,song.duration-.46);
- master.gain.linearRampToValueAtTime(0,song.duration-.005);
- return context.startRendering();
-}
-
-const library=el('library');
-function starGoals(song){
- const n=song.notes.length;
- return [3,6,9].map(k=>Math.ceil(n*k/10));
-}
-function starsFor(song,count){return starGoals(song).filter(n=>count>=n).length}
-const levels=[...document.querySelectorAll('#levels button')];
-levels.forEach((button,i)=>button.onclick=()=>{if(mode==='playing'){showLibrary()}else choose(catalog[i])});
-function showState(nextMode){
- mode=nextMode;el('game').dataset.state=nextMode;
- if(nextMode==='playing'||nextMode==='over'){
-  const label=nextMode==='playing'?'暂停':'再玩一次';
-  el('start').disabled=false;el('start-label').textContent=label;el('start').setAttribute('aria-label',label)
- }else el('start').setAttribute('aria-label','开始游戏');
- for(const button of levels)button.disabled=nextMode==='loading';
-}
-
-let selected=catalog[0],index=0,perfectCount=0,roundId=0,loadId=0;
-let source=null,output=null,songStart=0,lastSection='',lastBeatLabel='';
-const recordKey=s=>'survival.v1.'+s.id;
-function soundSystem(){
- if(!audio){audio=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
-  output=audio.createGain();output.gain.value=prefs.sound?.78:0;output.connect(audio.destination)}
- return audio;
-}
-function refreshVolume(){
- player.muted=!prefs.sound;
- if(output)output.gain.setTargetAtTime(prefs.sound?.78:0,audio.currentTime,.012);
- if(mode==='intro')showHint();
- if(mode==='playing'&&prefs.sound)updatePause();
-}
-function stopSong(){
- resumeMusic.hidden=true;
- if(usingPlayer){usingPlayer=false;player.pause()}
- if(source){try{source.stop()}catch{}source.disconnect();source=null}
-}
-// The same media element is reused for all three pre-rendered arrangements.
-// Set the URL before the tap so play() can run directly in the user gesture.
-function preparePlayer(song){
- if(song.buffer||player.dataset.track===song.id)return;
- player.dataset.track=song.id;
- player.src=song.id+'.mp3';
- player.load();
-}
-async function waitForPlayback(promise){
- let timer;
- try{
-  await Promise.race([promise,new Promise((_,reject)=>{
-   timer=setTimeout(()=>reject(new Error('Audio startup timeout')),12000);
-  })]);
- }finally{clearTimeout(timer)}
-}
-function needsPause(){return dialog.open||library.open||document.hidden}
-function promptResume(){
- if(mode==='playing'&&!needsPause())resumeMusic.hidden=false;
-}
-player.onplaying=()=>{if(usingPlayer)resumeMusic.hidden=true};
-player.onpause=()=>{if(usingPlayer&&player.paused&&!player.ended)promptResume()};
-player.onended=()=>{if(usingPlayer&&player.ended&&mode==='playing')advance(selected.duration+.01)};
-player.onerror=()=>{
- if(usingPlayer&&mode==='playing'&&player.error){
-  renderOnRetry=true;startFailed('音轨加载中断，点重试使用备用播放方式。');
- }
-};
-resumeMusic.onclick=()=>updatePause();
-function progress(t){
- const duration=selected.duration, fraction=Math.max(0,Math.min(1,t/duration));
- el('song-progress').style.width=fraction*100+'%';
- const secs=Math.floor(Math.max(0,t));const label=clockText(Math.min(secs,duration))+' / '+clockText(duration);
- if(label!==lastBeatLabel){el('time-label').textContent=label;lastBeatLabel=label}
-}
-function clockText(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
-function songTime(perf=performance.now()){
- if(usingPlayer){
-  // Keep both drawing and judgement tied to the music, even during buffering.
-  const inputDelay=(performance.now()-perf)/1000;
-  return player.currentTime-(inputDelay>0&&inputDelay<.12?inputDelay:0);
- }
- if(typeof audio.getOutputTimestamp==='function' && audio.state==='running'){
-  const stamp=audio.getOutputTimestamp();
-  if(stamp.performanceTime>0 && Math.abs(perf-stamp.performanceTime)<350)
-   return stamp.contextTime+(perf-stamp.performanceTime)/1000-songStart;
- }
- return audio.currentTime-songStart-(audio.outputLatency||0);
-}
-function showLibrary(){
- if(mode==='loading')return;
- el('import-note').textContent='';library.showModal();updatePause();
-}
-function updatePause(){
- if(mode!=='playing')return;
- const ticket=roundId;
- if(needsPause()){
-  resumeMusic.hidden=true;
-  if(usingPlayer)player.pause();
-  else if(audio)audio.suspend().catch(()=>{});
-  return;
- }
- if(usingPlayer&&!player.paused){resumeMusic.hidden=true;return}
- if(!usingPlayer&&audio?.state==='running'){resumeMusic.hidden=true;return}
- const pending=usingPlayer?player.play():audio.resume();
- waitForPlayback(pending).then(()=>{
-  if(ticket===roundId)resumeMusic.hidden=true;
- }).catch(()=>{if(ticket===roundId)promptResume()});
-}
-function choose(song){
- roundId++;loadId++;stopSong();selected=song;showState('intro');moving=null;particles=[];score=combo=longest=0;
- perfectCount=index=0;camera=0;lastSection='';lastBeatLabel='';flashTime=glint=0;
- best=Number(read(recordKey(song),0))||0;hud();
- levels.forEach((b,i)=>b.setAttribute('aria-pressed',String(catalog[i]===song)));
- el('selected-song').textContent=song.name;
- starGoals(song).forEach((n,i)=>el('goal'+(i+1)).textContent='★'.repeat(i+1)+' '+n);
- el('result').hidden=true;el('round-info').hidden=false;
- el('start').disabled=false;el('start-label').textContent='开始游戏';
- el('mode-name').textContent=song.name;el('mode-name').classList.toggle('long',song.name.length>15);
- el('pick').hidden=!song.buffer;
- renderOnRetry=false;preparePlayer(song);showHint();el('flash').textContent='';
- el('progress-track').hidden=false;progress(0);el('song-file').disabled=false;
- document.querySelectorAll('#song-list button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===song.id)));
- if(library.open)library.close();if(dialog.open)dialog.close();draw();
-}
-function refreshList(){
- const list=el('song-list');list.replaceChildren();
- for(const song of catalog){
-  const button=document.createElement('button');button.type='button';button.dataset.id=song.id;
-  button.setAttribute('aria-pressed',String(song===selected));
-  const title=document.createElement('strong'),detail=document.createElement('small');
-  title.textContent=song.name;detail.textContent=song.detail+' · '+clockText(song.duration)+' · '+song.notes.length+' 个落点';
-  button.append(title,detail);button.onclick=()=>choose(song);list.append(button);
- }
-}
-el('song-file').onchange=async e=>{
- const file=e.target.files[0];if(!file)return;
- const ticket=++loadId;e.target.value='';el('import-note').textContent='正在分析音乐中的重音…';
- try{
-  const buffer=await soundSystem().decodeAudioData(await file.arrayBuffer());
-  if(ticket!==loadId||!library.open)return;
-  const notes=transcribe(buffer);
-  if(notes.length<3)throw Error('可辨认的重音太少，请试一段鼓点或旋律更清楚的音频。');
-  const song={name:file.name.replace(/\.[^.]+$/,''),id:'file-'+file.name+'-'+file.size+'-'+file.lastModified,detail:'本机音频 · 自动谱面',duration:buffer.duration,notes,buffer};
-  if(catalog.at(-1).buffer)catalog.pop();
-  catalog.push(song);refreshList();choose(song);
- }catch(err){if(ticket===loadId&&library.open)el('import-note').textContent=err.message.includes('重音')?err.message:'无法读取这段音频，请换一个浏览器支持的音频文件。'}
-};
-el('pick').onclick=showLibrary;el('library-button').onclick=showLibrary;el('pick-result').onclick=()=>choose(selected);
-el('library-close').onclick=()=>library.close();
-library.onclose=()=>{loadId++;updatePause();if(mode==='playing')canvas.focus({preventScroll:true})};
-el('settings').onclick=el('pause').onclick=()=>{
- if(mode==='loading')return;
- el('continue').hidden=el('home').hidden=mode!=='playing';
- el('menu-title').textContent=mode==='playing'?'已暂停':'游戏设置';
- dialog.showModal();updatePause()
-};
-el('continue').onclick=()=>dialog.close();
-el('home').onclick=()=>choose(selected);
-dialog.onclose=()=>{lastTime=performance.now();updatePause();if(mode==='playing')canvas.focus({preventScroll:true})};
-document.addEventListener('visibilitychange',updatePause);
-window.addEventListener('pageshow',updatePause);
-function spawn(){
- if(index>=selected.notes.length){moving=null;return}
- const p=stack.at(-1),axis=index%2?'z':'x',target=selected.notes[index].at;
- const previous=index?selected.notes[index-1].at:target-1.15;
- const appear=index===0?target-1.15:Math.max(previous+.04,target-2.6);
- moving={...p,level:p.level+1,u:(1-p.dx)/2,v:(1-p.dz)/2,color:palette[index%palette.length],axis,origin:p[axis],target,appear,side:index%4<2?-1:1};
-}
-function placeMoving(t){
- if(!moving)return;
- const lead=moving.target-moving.appear;
- const phase=(moving.target-t)/lead;
- // Preserve approach speed through the Perfect window, then leave before the next beat.
- const after=t-moving.target,windowTime=(selected.windowMs||65)/1000;
- const gap=(selected.notes[index+1]?.at??selected.duration)-moving.target;
- const exit=Math.min(.36,gap*.5);
- const extra=after>windowTime&&exit>windowTime?((after-windowTime)/(exit-windowTime))**2:0;
- const distance=phase*(.67+.33*Math.abs(phase))-extra;
- moving[moving.axis]=moving.origin+moving.side*1.19*distance;
-}
-function next(){index++;spawn()}
-function startFailed(message){
- stopSong();showState('intro');el('result').hidden=true;
- el('round-info').hidden=el('progress-track').hidden=false;
- el('start').disabled=false;el('start-label').textContent='再试一次';el('pick').hidden=true;el('hint').textContent=message;
-}
-async function start(){
- if(mode==='loading'||mode==='playing'||library.open||dialog.open)return;
- const ticket=++roundId;showState('loading');el('start').disabled=true;el('again').disabled=true;showHint();el('start-label').textContent='准备音轨…';
- try{
-  usingPlayer=!selected.buffer&&!renderOnRetry&&typeof player.play==='function';
-  if(usingPlayer){
-   preparePlayer(selected);
-   if(player.error)player.load();
-   player.muted=!prefs.sound;
-   if(player.currentTime>0)player.currentTime=0;
-   // Do not put an await or a timer before play() in mobile webviews.
-   await waitForPlayback(player.play());
-   if(ticket!==roundId)return;
-   if(player.paused)throw new Error('Playback paused');
-  }else{
-   const ac=soundSystem();await waitForPlayback(ac.resume());
-   const buffer=selected.buffer||await waitForPlayback(renderSong(selected));
-   if(ticket!==roundId)return;
-   source=ac.createBufferSource();source.buffer=buffer;source.connect(output);
-   // Imported recordings may have a long silent lead-in.
-   const offset=selected.intro?0:Math.max(0,selected.notes[0].at-1.15);
-   const startDelay=Math.max(.08,1.15-(selected.notes[0].at-offset));
-   songStart=ac.currentTime+startDelay-offset;source.start(songStart+offset,offset);
-  }
-  score=combo=longest=perfectCount=index=0;flashTime=age=glint=camera=0;stack=base();fragments=[];
-  showState('playing');particles=[];lastSection='';lastBeatLabel='';
-  el('result').hidden=true;
-  el('round-info').hidden=el('progress-track').hidden=false;el('flash').textContent='';
-  el('mode-name').textContent=selected.name;progress(0);hud();spawn();placeMoving(songTime());
-  canvas.focus({preventScroll:true});updatePause();draw(songTime());
- }catch(error){
-  if(ticket!==roundId)return;
-  renderOnRetry=usingPlayer&&error.name!=='NotAllowedError';
-  startFailed(renderOnRetry?'音乐加载失败，点重试使用备用播放方式。':'音频未能启动，请再次点击开始。');
- }
-}
-function finish(reason='',t=selected.duration){
- if(mode!=='playing')return;
- const won=!reason,goals=starGoals(selected),stars=starsFor(selected,perfectCount);
- const elapsed=won?selected.duration:Math.max(0,Math.min(t,selected.duration));
- const percent=won?100:Math.min(99,Math.floor(elapsed/selected.duration*100));
- showState('over');moving=null;stopSong();el('flash').textContent='';el('total').textContent=score;
- el('outcome').textContent=won?'顺利通关！':reason+' · 挑战结束';
- el('rating').setAttribute('aria-label',stars+' 颗星');
- for(let i=1;i<=3;i++)el('star'+i).classList.toggle('earned',i<=stars);
- el('report').textContent='Perfect '+perfectCount+' / '+selected.notes.length+'　·　最长 '+longest+' 连击';
- el('star-note').textContent='完成 '+percent+'%　·　'+(stars===3?'已获三星':'距'+['一','二','三'][stars]+'星还差 '+(goals[stars]-perfectCount)+' 个 Perfect');
- draw(elapsed);el('result').hidden=false;el('again').disabled=false;
- el('again').focus({preventScroll:true});progress(elapsed);
-}
-function feedback(text,perfect=false){
- const flash=el('flash');
- flash.textContent=text;flashTime=perfect?.43:.31;
- flash.classList.toggle('hit',perfect);
- flash.classList.remove('pop');
- if(perfect && !reduced()){void flash.offsetWidth;flash.classList.add('pop')}
-}
-function overlapSize(){
- const axis=moving.axis,dim=axis==='x'?'dx':'dz';
- return moving[dim]-Math.abs(moving[axis]-moving.origin);
-}
-function advance(t){
- placeMoving(t);
- if(moving&&t>moving.target&&overlapSize()<=0)return finish('漏接',t);
- if(t>=selected.duration)finish(moving?'漏接':'',t);
-}
-function drop(perf){
- if(mode!=='playing'||needsPause()||!resumeMusic.hidden)return;
- if(usingPlayer?player.paused||player.readyState<3:audio.state!=='running')return;
- const t=songTime(perf);advance(t);const m=moving;
- if(!m || t<m.appear)return;
- const p=stack.at(-1),axis=m.axis,dim=axis==='x'?'dx':'dz',diff=m[axis]-p[axis],size=m[dim];
- const error=t-m.target,perfect=Math.abs(error)<=(selected.windowMs||65)/1000+1e-8,overlap=overlapSize();
- if(overlap<=0){finish('落空',t);return}
- const landed=block(m.level,m.color,m.x,m.z,m.dx,m.dz);
- if(perfect){
-  landed[axis]=p[axis];combo++;perfectCount++;longest=Math.max(longest,combo);glint=.38;
-  if(combo%3===0)landed[dim]=Math.min(1,size+.075);
-  burst(landed);feedback('Perfect × '+combo,true);if(prefs.vibe&&navigator.vibrate)navigator.vibrate(16);
- }else{
-  combo=0;glint=0;
-  landed[dim]=overlap;
-  const cut=size-landed[dim];
-  landed[axis]=p[axis]+Math.sign(diff)*cut/2;
-  const uv=axis==='x'?'u':'v';
-  landed.u=m.u;landed.v=m.v;landed[uv]+=diff<0?cut:0;
-  if(!reduced() && cut>0){
-   const piece={...landed,fall:0,velocity:0,axis,side:Math.sign(diff)};
-   piece[uv]=m[uv]+(diff>0?overlap:0);piece[dim]=cut;piece[axis]=landed[axis]+Math.sign(diff)*size/2;fragments.push(piece);
-  }
-  feedback(error<0?'偏早':'偏晚');
- }
- stack.push(landed);if(stack.length>36)stack.shift();score++;
- if(score>best){best=score;save(recordKey(selected),best)}hud();next();placeMoving(t);draw(t);
-}
-el('start').onclick=()=>{if(mode==='playing')el('pause').onclick();else start()};el('again').onclick=start;
-stage.addEventListener('click',e=>{
- if(mode==='intro'&&!e.target.closest('.chooser,button,select,input'))start();
-});
-stage.addEventListener('pointerdown',e=>{
- if(e.button!==0||!e.isPrimary||e.target.closest('button,select,input')||dialog.open||library.open)return;
- if(mode!=='playing')return;e.preventDefault();drop(e.timeStamp);
-});
-window.addEventListener('keydown',e=>{
- if(e.code!=='Space'||e.repeat||dialog.open||library.open)return;
- if(e.target.closest?.('button,select,input,label') && !e.target.closest('#levels'))return;
- e.preventDefault();if(mode==='playing')drop(e.timeStamp);else start();
-});
-
-// Print each design once on a wooden tile, then project the exposed portion of each face.
-
-const palette=[0,1,2,3,4];
-let particles=[],flurries=[];
-function base(){return Array.from({length:baseCount},(_,i)=>block(i,palette[(i+1)%palette.length]))}
-function resize(){
- const rect=canvas.getBoundingClientRect();
- w=Math.max(1,rect.width);h=Math.max(1,rect.height);dpr=Math.min(2,window.devicePixelRatio||1);
- canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
- flurries=Array.from({length:Math.min(125,Math.ceil(w*h/8200))},()=>({
-  x:Math.random()*w,y:Math.random()*h,v:10+Math.random()*25,r:.6+Math.random()*1.45
- }));
- draw();
-}
-function snowCrystal(x,y,r,spin){
- ctx.save();ctx.translate(x,y);ctx.rotate(spin);ctx.strokeStyle='#f4ffff';ctx.lineWidth=Math.max(1,r*.15);
- ctx.lineCap='round';ctx.beginPath();
- for(let i=0;i<6;i++){
-  ctx.moveTo(0,0);ctx.lineTo(0,-r);
-  ctx.moveTo(-r*.28,-r*.77);ctx.lineTo(0,-r*.54);ctx.lineTo(r*.28,-r*.77);
-  ctx.rotate(Math.PI/3);
- }
- ctx.stroke();ctx.restore();
-}
-function burst(gift){
- const count=reduced()?6:combo%3===0?25:16;
- for(let i=0;i<count;i++){
-  const a=(i+Math.random()*.42)*Math.PI*2/count,speed=.72+Math.random()*.7;
-  particles.push({gift,life:0,duration:reduced()?.34:.62+Math.random()*.32,
-   dx:Math.cos(a)*speed,dy:Math.sin(a)*speed,r:5+Math.random()*7,spin:a});
- }
-}
-let px,over,seed;
-const W=120,H=240, white='fffefa',black='153a47',red='eb4035',yellow='ffcc48',mint='067163';
-function rnd(){return (seed=seed*16807%2147483647)/2147483647}
-function box(x,y,w,h,c){x=Math.floor(x);y=Math.floor(y);for(let j=Math.max(0,y);j<Math.min(H,y+h);j++)for(let i=Math.max(0,x);i<Math.min(W,x+w);i++)px[j][i]=c}
-function line(x,y,x2,y2,c,w=1){let n=Math.max(Math.abs(x2-x),Math.abs(y2-y),1);for(let i=0;i<=n;i++)box(Math.round(x+(x2-x)*i/n),Math.round(y+(y2-y)*i/n),w,w,c)}
-function ell(x,y,a,b,c){for(let j=-b;j<=b;j++){let k=Math.round(a*Math.sqrt(1-j*j/b/b));box(x-k,y+j,k*2+1,1,c)}}
-function pill(x,y,w,h,r,c){box(x+r,y,w-2*r,h,c);box(x,y+r,w,h-2*r,c);for(let i=1;i<r;i++)box(x+r-i,y+i,w-2*r+2*i,h-2*i,c)}
-function sp(x,y,rows,p,n=1){rows.split('/').forEach((r,j)=>[...r].forEach((a,i)=>{if(p[a])box(x+i*n,y+j*n,n,n,p[a])}))}
-function tw(x,y,c,n=2){box(x-n,y,2*n+1,1,c);box(x,y-n,1,2*n+1,c);if(n>2)box(x-1,y-1,3,3,c)}
-function star(x,y,c){sp(x-3,y-3,'...x.../..xxx../xxxxxxx/.xxxxx./..xxx../.xx.xx./.x...x.',{x:c})}
-const font={A:'0e11111f111111',B:'1e11111e11111e',C:'0f10101010100f',D:'1e11111111111e',E:'1f10101e10101f',F:'1f10101e101010',G:'0f10101711110f',H:'1111111f111111',I:'1f04040404041f',J:'0702020212120c',K:'11121418141211',L:'1010101010101f',M:'111b1515111111',N:'11191513111111',O:'0e11111111110e',P:'1e11111e101010',Q:'0e11111115120d',R:'1e11111e141211',S:'0f10100e01011e',T:'1f040404040404',U:'1111111111110e',V:'11111111110a04',W:'1111111515150a',X:'11110a040a1111',Y:'11110a04040404',Z:'1f01020408101f',1:'040c040404040e',2:'0e11010204081f',0:'0e11131519110e','!':'04040404040004'};
-function bit(t,x,y,z,c,bold=0,step=6){
- x-=Math.floor((t.length*step-1)*z/2);
- [...t].forEach((l,i)=>{if(!font[l])return;for(let j=0;j<7;j++){const row=parseInt(font[l].slice(j*2,j*2+2),16);for(let k=0;k<5;k++)if(row&(16>>k))box(x+(i*step+k)*z,y+j*z,z+bold,z,c)}})
-}
-function logo(t,x,y,z,c,edge,shadow,bold=1,step=6){
- for(const [off,color] of [[3,shadow],[1,edge]])for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)bit(t,x+a,y+b+off-1,z,color,bold,step);
- bit(t,x,y,z,c,bold,step)
-}
-function text(x,y,t,size,c,align='middle',f='Courier New',weight=700){over+='<text x="'+3*x+'" y="'+3*y+'" font-family="'+f+',Hiragino Sans GB" font-weight="'+weight+'" text-anchor="'+align+'" fill="#'+c+'" font-size="'+size+'">'+t+'</text>'}
-function clouds(x,y,c){ell(x,y,16,2,c);ell(x-5,y-2,6,4,c);ell(x+4,y-1,5,3,c)}
-function tree(x,y,h,c,l,snow){
- box(x-1,y-h,3,h,c);if(h===11){for(let j=0;j<9;j++){let u=Math.floor(j/2);box(x-u,y-h+j,2*u+1,1,c)}return};
- for(let i=3;i>=0;i--){let w=Math.ceil(h*(.115+i*.035)),yy=Math.round(y-h+i*h*.17);for(let j=0;j<w*1.5;j++){
- let v=Math.floor(j*.67);box(x-v,yy+j,2*v+1,1,c);box(x-v,yy+j,v,1,l);if(j<w*.56||j===w)box(x-v,yy+j,2*v+1,1,snow)
- }}
-}
-function cabin(x,y,n){
- sp(x,y,'.....rrr../....wwwww./...wwwwwww/..rrrrrrrr/.wwwwwwwww/rrrrrrrrrr/.ddddddddd/.ryydryydr/.ryydryydr/.ddddddddd',{r:'be4237',w:white,d:'8d443b',y:yellow},n)
-}
-Object.assign(font,{3:'1e01010e01011e',4:'02060a121f0202',5:'1f10101e01011e',6:'0e10101e11110e',7:'1f010204080808',8:'0e11110e11110e',9:'0e11110f01010e'})
-const navy='152546',snow='fff8de',gold='ffda65'
-function mix(a,b,t){return [0,2,4].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('')}
-function fir(x,y,h){
- box(x-2,y-h,5,h,'612c36')
- for(let j=4;j>=0;j--){
- let w=Math.round(h*(.1+j*.037)),yy=y-h+Math.floor(h*.15*j)
- for(let a=0;a<w;a++){
- let k=Math.floor(a*1.3)
- box(x-a,yy+k,2*a+1,3,'094554');box(x-a,yy+k,a,2,'087067')
- if(a<w*.43)box(x-a,yy+k,2*a+1,2,'dcffff')
- }
- for(let i=-w+2;i<w;i+=4){let Y=yy+w+Math.round(2*Math.cos(i*.34));box(x+i,Y,2,2,[gold,'ff5543','fff4c0'][Math.abs(i+j)%3])}
- }
- star(x,y-h-2,gold);tw(x,y-h-2,white)
-}
-function scene(n){
- let t=(n-1)/31,shift=(n-4)*12
- const lo=mix('ffba8b','6153a7',t),hi=mix('275690','10143d',t)
- for(let y=0;y<240;y+=4)box(0,y,120,4,mix(hi,lo,Math.min(1,y/164)))
- if(n>16)for(let x=0;x<120;x++){
- let b=Math.floor(54+Math.sin(x*.063)*15+x*.27),l=Math.floor(18+8*Math.cos(x*.15))
- for(let i=0;i<l;i++){let y=b-i;box(x,y,1,1,mix(px[y][x],'49ffcc',.66*(1-i/l)*(n-16)/16))}
- }
- for(let i=0;i<126;i++){let x=rnd()*120,y=49+(rnd()*191+shift*.09+191)%191;box(x,y,1,1,white);if(i%18===0)tw(x,y,white)}
- let my=Math.round(60+t*3)
- ell(98,my,12,12,'ffe6ac');ell(98,my,11,11,snow)
- if(n>=20){
- let sx=Math.floor(83+(n-30)*1.25)
- sp(sx,my-5,'...rrw.....................k.k.k/...rrr.....................k.kk./...www......................kkk./..rwss....................kkkk../.grwww...k...........kkkkkkkk.../gggrrrr..k..........kkkkkkk...../rrrrrrrrrr..........k...k......./.rrrrrrrr.....kkkkkk...k.k....../..k....k..k...........k...k...../kkkkkkkkkk......................',{k:"662036",r:'ed3532',g:'008759',w:white,s:gold})
- }
- for(let j=0;j<2;j++)for(let x=0;x<120;x++){
- let d=Math.abs((x+23+j*39)%86-43),y=Math.round(84+shift*.26+j*26+d*.86)
- box(x,y,1,240,j?'42658a':'697cac');box(x,y,1,Math.max(0,20-d*.6+Math.sin(x*.8)*3),j?'c3ddfa':'ffe9ea')
- }
- for(let i=0;i<22;i++)clouds(i*19%149-12,Math.round(90+shift*.42+Math.sin(i*4)*8-(i%3)*8),'ffdfea')
- for(let j=0;j<2;j++)for(let i=0;i<11;i++)clouds(i*12,Math.round(99+shift*.42+Math.cos(i)*6+j*7),j?'989bdb':'c4c7f3')
- let Y=161+Math.round(shift*.68)
- for(let i=0;i<15;i++)tree(i*9,Y,22+Math.floor(rnd()*32),'26405d','246079','dcffff')
- box(0,Y-2,120,240,'b9e5ff')
- for(let i=0;i<5;i++)cabin(23*i,Y-19+i%2*5,2)
- ell(62,197+shift,93,30,'edfaff')
- fir(10,175+shift,88);fir(112,175+shift,65);cabin(-5,154+shift,2);cabin(104,150+shift,2)
- for(let i=0;i<70;i++)box(rnd()*120,49+rnd()*191,1,1,white)
- for(let i=0;i<120;i++){let y=Math.round(2+4*Math.abs(Math.sin(i*Math.PI/40)));box(i,y,1,1,navy);if(i%8===4){box(i,y+1,1,1,navy);box(i-1,y+2,3,3,[gold,'ff5655','4de6bf'][Math.floor(i/8)%3]);box(i,y+2,1,1,white)}}
-}
-
-const surface=document.createElement('canvas');
-surface.width=W;surface.height=H;
-const pen=surface.getContext('2d'),pixels=pen.createImageData(W,H);
-const words=new Uint32Array(pixels.data.buffer),colors32=Object.create(null);
-let backdrop,viewKey;
-function slab(o,raise=0,shine=false){
- const m=o===moving||raise>0,id=m?0:o.color;
- const x=Math.round(60+(o.x-o.z)*34);
- // The active gift travels in screen space, independent of camera and depth.
- const y=o===moving?78:Math.round(118+camera*34+(baseCount-o.level-1)*12+(o.x+o.z)*34/3+(o.fall||0)*34-raise);
- if(y>255||y<20)return;
- const a=Math.max(1,Math.round(o.dx*34)),b=Math.max(1,Math.round(o.dz*34));
- const fx=x+Math.round((a-b)/2),fy=y+Math.round((a+b)/6);
- const colors=[['ff7660','e73438','ac1e38'],['54d8a8','078366','07544e'],['ffc978','c66935','934020'],['ff8376','da3040','961738'],['61c6cb','168593','165876']]
-
- const [top,l,r]=colors[id];
- for(let i=-a;i<=b;i++){
-  const near=fy-Math.round(Math.abs(i)/3);
-  const far=fy-Math.round((a+b)/3)+Math.round(Math.abs(i+a-b)/3);
-  for(let j=far;j<=near;j++){
-   let c=top;
-   if(m&&(Math.abs(i+3*(j-fy)+b)<6||Math.abs(i-3*(j-fy)-a)<6))c=gold;
-   if(j===far)c=shine?white:navy;
-   box(fx+i,j,1,1,c);
-  }
- }
- for(let dir of [-1,1]){
-  const p=dir===1?'ffdbad':snow,len=dir===1?b:a;
-  function face(i,j,c){let k=i-Math.floor((34-len)/2);if(k>=0&&k<=len)box(fx+k*dir,fy-Math.round(k/3)+j,1,1,j===0&&shine?white:k===len?navy:c)}
- for(let i=0;i<=34;i++)for(let j=0;j<=12;j++){
- let c=dir===1?r:l
- if(m||id===0){if(i%9===0||j===6)c=dir===1?'881332':'bd2033';if(i>=12&&i<=22)c=i===12||i===22?'af5627':gold;if(i===15||i===19)c=p}
- if(id===3&&(i+j*dir+120)%12<5)c=p
- if(id===2&&j%4===0&&(i+j*2)%15<7)c='984327'
- if(!j||!i)c=dir===1?top:p
- if(j===12||i===34)c=navy
- face(i,j,c)
- }
- if(id!==3)for(let k of (id===0?[7,27]:[7,17,27])){
- let sprite=id===1?'...y.../..www../...w.../..www../.wwwww./..www../.wwwww./wwwwwww/...y...':id===2?'...y.../..yyy../yyyyyyy/.yyyyy./..yyy../.yy.yy./.y...y.':'...w.../.w.w.w./..www../wwwwwww/..www../.w.w.w./...w...'
- sprite.split('/').forEach((row,j)=>[...row].forEach((a,i)=>{if(a!=='.')face(i+k-3,j+(id===1?2:3),a==='y'?gold:p)}))
- }
- }
- if(m&&Math.min(a,b)>22){sp(x-11,y-7,'.ggg............ggg./.gllgg........ggllg./..glllg......glllg../..gglllg....glllgg../...gglllg..glllgg.../....ggggrrrrgggg..../.......rrwrrr......./.......drrrdr......./........ddd.........',{g:'096148',l:'31ad64',r:'f4223b',d:'ae102b',w:snow});tw(x-41,y+5,gold,3);tw(x+41,y-2,snow,3)}
-
-}
-function draw(t=0){
- const cover=mode==='intro'||mode==='loading';
- const n=cover?4:Math.min(32,1+Math.round(31*camera/thick/selected.notes.length*8)/8);
- const key=cover?'cover':n;
- if(key!==viewKey){
-  seed=398;px=Array.from({length:H},()=>Array(W).fill(navy));scene(n);
-  backdrop=px;viewKey=key;
- }
- px=backdrop.map(row=>row.slice());
- if(cover){
-  logo('MERRY',60,35,3,snow,navy,'17284f');
-  logo('STACK',60,61,3,'ff4947',snow,navy);
-  slab(block(3,0),3);
- }else{
-  bit(pad(score),19,16,2,navy,1);bit(pad(score),19,15,2,snow,1);
-  for(let j=0;j<3;j++)star(49+j*11,19,j<starsFor(selected,perfectCount)?gold:'8696ba');
-  if(camera/thick<7)ell(60,130+Math.round(camera*34)+baseCount*12,42,8,'95bad8');
-  for(const item of stack)slab(item,0,item===stack.at(-1)&&glint>.1);
-  for(const item of fragments)slab(item);
-  if(moving&&t>=moving.appear){
-   slab(moving);
-  }
- }
- let ptr=0;
- for(const row of px)for(const c of row)words[ptr++]=colors32[c]??(colors32[c]=0xff000000|parseInt(c.slice(4),16)<<16|parseInt(c.slice(2,4),16)<<8|parseInt(c.slice(0,2),16));
- pen.putImageData(pixels,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(surface,0,0,w,h);
- if(cover)return;
- const scale=w*34/120;
- const proj=(x,z,y)=>[w*.5+(x-z)*scale,(118+34*(baseCount*thick+camera+(x+z)/3-y))*h/240];
- for(const f of particles){
-  const u=f.life/f.duration, g=f.gift, [x,y]=proj(g.x,g.z,(g.level+.47)*thick);
-  const spread=reduced()?.72:.28+1.24*(1-(1-u)**2);
-  const px=x+f.dx*scale*spread;
-  const py=y+f.dy*scale*.59*spread+(reduced()?0:scale*(u*u*.69-u*.79));
-  ctx.save();ctx.globalAlpha=Math.min(1,(1-u)*2.2);
-  ctx.shadowColor='#319ed6';ctx.shadowBlur=5;
-  snowCrystal(px,py,f.r*(1-u*.3),f.spin+(reduced()?0:2*u));
-  ctx.restore();
- }
-}
-let lastPreview=0;
-function frame(now){
- const dt=Math.min(.07,Math.max(0,(now-lastTime)/1000));lastTime=now;
- if(!dialog.open&&!library.open&&!document.hidden){
-  age+=dt;
-  if(mode==='playing'){
-   const t=songTime();advance(t);if(mode!=='playing'){requestAnimationFrame(frame);return}progress(t);
-   const countdown=selected.intro && t<selected.intro-.01;
-   const section=countdown?'预备 · '+Math.min(4,Math.ceil((selected.intro-t)/selected.beat)):
-    selected.notes[Math.min(index,selected.notes.length-1)].section;
-   if(section!==lastSection){
-    el('section-label').textContent=selected.level?selected.level+' · '+section:section;
-    lastSection=section;
-   }
-   const target=score*thick;
-   camera=reduced()?target:camera+(target-camera)*(1-Math.exp(-11*dt));
-   fragments.forEach(f=>{f.velocity+=dt*7;f.fall+=f.velocity*dt;f[f.axis]+=dt*f.side*.3});
-   fragments=fragments.filter(f=>f.fall<5);
-   for(const f of particles)f.life+=dt;
-   particles=particles.filter(f=>f.life<f.duration);
-   glint=Math.max(0,glint-dt);
-   if(flashTime>0&&(flashTime-=dt)<=0)el('flash').textContent='';
-   draw(t);
-  }
- }
- requestAnimationFrame(frame);
-}
-new ResizeObserver(resize).observe(stage);resize();refreshList();choose(catalog[0]);requestAnimationFrame(frame);
-
-</script></body></html>
+<script src="winter.js"></script>
+<script src="game.js"></script>
+</body></html>
